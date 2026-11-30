@@ -67,7 +67,8 @@ h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; }
 
 /* Hero */
 .hero { position: relative; display: grid; align-items: end; min-height: min(86vh, 760px); overflow: hidden; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+/* The photo keeps its full height and sits on the right; its dark left side melts into the page. */
+.hero-photo { position: absolute; inset: 0 0 0 auto; width: auto; height: 100%; aspect-ratio: 40 / 27; object-fit: cover; }
 .hero::after { content: ''; position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(15, 16, 18, .96) 0%, rgba(15, 16, 18, .78) 34%, rgba(15, 16, 18, .1) 70%),
   linear-gradient(0deg, var(--bg) 0%, rgba(15, 16, 18, 0) 30%); }
@@ -76,7 +77,7 @@ h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; }
 .hero h1 { font-size: clamp(60px, 9vw, 112px); margin-bottom: 22px; }
 @media (max-width: 760px) {
   .hero { min-height: 0; align-items: stretch; }
-  .hero-photo { position: relative; height: 96vw; max-height: 520px; object-position: 84% 0%; }
+  .hero-photo { position: relative; width: 100%; height: 96vw; max-height: 520px; aspect-ratio: auto; object-position: 80% 0%; }
   .hero::after { background: linear-gradient(0deg, var(--bg) 0%, var(--bg) calc(100% - 96vw), rgba(15, 16, 18, 0) calc(100% - 96vw + 90px)); }
   .hero-copy { margin-top: -64px; padding-top: 0; padding-bottom: 48px; }
 }
