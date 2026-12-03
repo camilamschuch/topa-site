@@ -178,8 +178,9 @@
     for (const video of document.querySelectorAll('video[autoplay]')) { video.removeAttribute('autoplay'); video.pause(); video.controls = true; }
   }
 
-  // Top carousel: a new slide every 7 seconds. It holds still while the pointer or keyboard
-  // focus is on it, while the tab is hidden, after the pause button, and for "reduce motion".
+  // Top carousel: a new slide every 7 seconds. It holds still while keyboard focus is on it, while
+  // the tab is hidden, after the pause button, and for "reduce motion". It keeps turning under the
+  // mouse: the slides fill most of the screen, so the pointer is almost always on them.
   const carousel = document.querySelector('[data-carousel]');
   if (carousel) {
     const slides = [...carousel.querySelectorAll('.hero-slide')];
@@ -206,9 +207,9 @@
     const hold = value => { held = value; schedule(); };
     dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
     pause.addEventListener('click', () => setPaused(!paused));
-    carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hold(true); });
-    carousel.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') hold(false); });
-    carousel.addEventListener('focusin', () => hold(true));
+    // Only keyboard focus holds it: a mouse click on a dot also focuses the dot in some browsers,
+    // and that should not stop the slides.
+    carousel.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) hold(true); });
     carousel.addEventListener('focusout', event => { if (!carousel.contains(event.relatedTarget)) hold(false); });
     carousel.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
     carousel.addEventListener('touchend', event => {
