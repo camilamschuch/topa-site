@@ -59,10 +59,9 @@ h2 { font-size: clamp(38px, 5.4vw, 60px); margin-bottom: 28px; }
 h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; }
 .lead { color: var(--body); font-size: clamp(18px, 1.6vw, 20px); line-height: 1.55; max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
-.button, .store-soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; }
-.button { background: var(--orange); color: #15161a; }
+.button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 700; font-size: 16px;
+  text-decoration: none; background: var(--orange); color: #15161a; }
 .button:hover { background: #ff7a50; }
-.store-soon { border: 1px solid #3a3e46; color: var(--ink); background: rgba(23, 25, 29, .7); }
 .text-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
 
 /* Hero */
