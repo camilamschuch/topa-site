@@ -39,7 +39,7 @@ p { margin: 0 0 14px; }
 .wordmark span { margin-left: 4px; color: var(--orange); letter-spacing: -6px; }
 .wordmark.small { font-size: 28px; }
 
-.site-footer { display: grid; grid-template-columns: 1fr auto; gap: 18px 40px; max-width: var(--width); margin: 0 auto;
+.site-footer { display: grid; grid-template-columns: max-content 1fr; gap: 18px 40px; max-width: var(--width); margin: 0 auto;
   padding: 40px var(--gutter) max(40px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 15px; }
 .site-footer p { margin: 6px 0 0; color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: start; gap: 10px 24px; }
